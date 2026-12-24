@@ -29,3 +29,18 @@ toward every bar.
 
 Causal only, deterministic (no clock, no randomness), long only, no
 leverage. Paper money only; nothing here trades real funds.
+
+## Dev numbers
+
+Replayed on the kit's dev dataset (136 hourly bars, $10,000 paper capital,
+next-open fills, 5 bps slippage, 10 bps fee, pool-depth impact), driving
+the shipped `main.ts` itself over the wire protocol:
+
+- Net PnL **-$347.97** vs buy-and-hold **-$869.33** (margin +$521.36)
+- 339 trades, max drawdown 5.00%
+- On a mirrored (price-inverted) copy of the same window — a rally of the
+  same shape — the same tuning made +$347.03 vs buy-and-hold +$871.78:
+  it wins by losing less in a slide and lags a straight-line rally. The
+  tuning was chosen on dev and mirrored-dev together, not dev alone, so
+  the exposure gauge is a regime bet rather than a fit to one path.
+- Two runs over the same input produce byte-identical replies.
